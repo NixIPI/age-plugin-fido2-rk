@@ -1,0 +1,77 @@
+# SPDX-License-Identifier: MIT
+# Copyright (C) 2026 Jaxxen
+
+# Jobs are for the NixIPI group runner (shell executor, tag nix). Until it
+# exists, GitLab runs no pipeline. Every check is a flake-pinned command, so
+# ./ci.sh runs the same jobs locally. The book's other stages arrive with what
+# they check; PLAN.md lists them.
+
+stages:
+  - lint
+  - test
+  - build
+
+default:
+  tags: [nix]
+  retry:
+    max: 2
+    when: [runner_system_failure]
+
+workflow:
+  rules:
+    - when: never
+
+lint:go:
+  stage: lint
+  script:
+    - nix develop --command golangci-lint run ./...
+
+lint:format:
+  stage: lint
+  script:
+    - nix develop --command sh -c 'test -z "$(gofmt -l cmd internal)"'
+    - nix develop --command nixpkgs-fmt --check flake.nix
+
+lint:reuse:
+  stage: lint
+  script:
+    - nix develop --command reuse lint
+
+lint:shell:
+  stage: lint
+  script:
+    - nix develop --command shellcheck ci.sh
+
+lint:flake:
+  stage: lint
+  script:
+    - nix flake check
+
+lint:vendor:
+  stage: lint
+  script:
+    - nix develop --command go mod vendor
+    - git diff --exit-code -- go.mod go.sum vendor
+    - test -z "$(git ls-files --others --exclude-standard -- go.mod go.sum vendor)"
+
+test:unit:
+  stage: test
+  script:
+    - nix develop --command go test -race -coverprofile=coverage.out ./...
+    - nix develop --command sh -c 'gocover-cobertura < coverage.out > coverage.xml'
+  artifacts:
+    reports:
+      coverage_report:
+        coverage_format: cobertura
+        path: coverage.xml
+
+build:x86_64:
+  stage: build
+  script:
+    - nix build --no-link .#age-plugin-fido2-rk .#test
+
+build:repro:
+  stage: build
+  script:
+    - nix build --no-link .#age-plugin-fido2-rk
+    - nix build --no-link --rebuild .#age-plugin-fido2-rk

@@ -1,0 +1,70 @@
+{
+  "nodes": {
+    "acta": {
+      "inputs": {
+        "nixpkgs": [
+          "nixipi-spec",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1793564987,
+        "narHash": "sha256-SqgFs1akPiJE/Fcr5a95FxwzYAyZBK0D2QT6JjaArA8=",
+        "owner": "nixipi",
+        "repo": "acta",
+        "rev": "21174a2bfa21698e93cfc1e2206464a15bf8126e",
+        "type": "gitlab"
+      },
+      "original": {
+        "owner": "nixipi",
+        "repo": "acta",
+        "type": "gitlab"
+      }
+    },
+    "nixipi-spec": {
+      "inputs": {
+        "acta": "acta",
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1793657376,
+        "narHash": "sha256-3ymu8CxBL9s/KyuvQp721CrLG7E8HdBgKKKZzh4Am40=",
+        "owner": "nixipi",
+        "repo": "nixipi-spec",
+        "rev": "843621406d0f9016cb3bf8c6043c5f6c5f41ea45",
+        "type": "gitlab"
+      },
+      "original": {
+        "owner": "nixipi",
+        "repo": "nixipi-spec",
+        "type": "gitlab"
+      }
+    },
+    "nixpkgs": {
+      "locked": {
+        "lastModified": 1793410479,
+        "narHash": "sha256-HzgjxrLY4AEc0044ZuM5CHbLSWLZgDlay1idmzvvpJs=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "fa1373130d5a21c040a47c5dbe1913d59ed91808",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-26.05",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "root": {
+      "inputs": {
+        "nixipi-spec": "nixipi-spec",
+        "nixpkgs": "nixpkgs"
+      }
+    }
+  },
+  "root": "root",
+  "version": 7
+}
