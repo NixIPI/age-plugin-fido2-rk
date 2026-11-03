@@ -20,14 +20,22 @@
       forAllSystems = f: lib.genAttrs systems (system: f nixpkgs.legacyPackages.${system});
       source = lib.fileset.toSource {
         root = ./.;
-        fileset = lib.fileset.unions [ ./go.mod ./cmd ./internal ];
+        fileset = lib.fileset.unions [ ./go.mod ./go.sum ./vendor ./cmd ./internal ];
       };
-      pluginFor = pkgs: { pname, tags ? [ ] }:
+      mockFor = pkgs: nixipi-spec.packages.${pkgs.stdenv.hostPlatform.system}.age-plugin-fido2-rk-mock;
+      pluginFor = pkgs: { pname, tags ? [ ], checkInputs ? [ ] }:
         (pkgs.buildGoModule.override { go = pkgs.go_1_26; }) {
           inherit pname tags;
+          nativeCheckInputs = checkInputs;
           version = "0.0.0";
           src = source;
           vendorHash = null;
+          subPackages = [ "cmd/age-plugin-fido2-rk" ];
+          ldflags = [
+            "-s"
+            "-w"
+            "-X main.specRevision=nixipi-spec@${nixipi-spec.shortRev or "dirty"}"
+          ];
           env = {
             CGO_ENABLED = "0";
             GOEXPERIMENT = "runtimesecret";
@@ -43,7 +51,11 @@
     {
       packages = forAllSystems (pkgs: rec {
         age-plugin-fido2-rk = pluginFor pkgs { pname = "age-plugin-fido2-rk"; };
-        test = pluginFor pkgs { pname = "age-plugin-fido2-rk-test"; tags = [ "testseam" ]; };
+        test = pluginFor pkgs {
+          pname = "age-plugin-fido2-rk-test";
+          tags = [ "testseam" ];
+          checkInputs = [ (mockFor pkgs) pkgs.age pkgs.rage ];
+        };
         book = bookFor pkgs;
         default = age-plugin-fido2-rk;
       });
@@ -73,7 +85,7 @@
 
       devShells = forAllSystems (pkgs: {
         default = pkgs.mkShell {
-          packages = with pkgs; [
+          packages = [ (mockFor pkgs) ] ++ (with pkgs; [
             go_1_26
             gopls
             golangci-lint
@@ -94,7 +106,7 @@
             shellcheck
             nixpkgs-fmt
             yq-go
-          ];
+          ]);
           GOTOOLCHAIN = "local";
           GOEXPERIMENT = "runtimesecret";
           NIXIPI_SPEC = nixipi-spec;
@@ -107,6 +119,12 @@
         in
         {
           inherit (self.packages.${system}) age-plugin-fido2-rk test book;
+
+          conformance = nixipi-spec.lib.age-plugin-fido2-rk.conformance {
+            inherit system;
+            release = self.packages.${system}.default;
+            test = self.packages.${system}.test;
+          };
 
           reuse = pkgs.runCommand "age-plugin-fido2-rk-reuse" { nativeBuildInputs = [ pkgs.reuse ]; } ''
             cd ${lib.cleanSource ./.}

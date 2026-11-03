@@ -29,11 +29,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1793657376,
-        "narHash": "sha256-3ymu8CxBL9s/KyuvQp721CrLG7E8HdBgKKKZzh4Am40=",
+        "lastModified": 1793688189,
+        "narHash": "sha256-ude51drpm1Px+2ALwWJyHK6VQ1MH6UPPovuRNNSKLTk=",
         "owner": "nixipi",
         "repo": "nixipi-spec",
-        "rev": "843621406d0f9016cb3bf8c6043c5f6c5f41ea45",
+        "rev": "5ffabf4ccc49a676183a68e8d846b2f8bfbe59b1",
         "type": "gitlab"
       },
       "original": {

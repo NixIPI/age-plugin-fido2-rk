@@ -1,0 +1,8 @@
+The files under internal/attest/anchors/ are public certificate authority
+certificates published by Yubico AB at https://developers.yubico.com/PKI/
+(yubico-ca-certs.txt, yubico-ca-1.pem and yubico-intermediate.pem) so that
+anyone can verify the attestation statements of Yubico security keys.
+
+Yubico states no license for them. They are included unmodified, for that
+purpose only: age-plugin-fido2-rk embeds them as trust anchors and chain
+intermediates when it verifies an attestation at credential creation.

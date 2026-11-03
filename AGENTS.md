@@ -53,9 +53,17 @@ stale.
 - Go 1.26, module `gitlab.com/nixipi/age-plugin-fido2-rk`, laid out as the
   book's Repository layout chapter says. The dev shell sets `GOTOOLCHAIN=local`
   and `GOEXPERIMENT=runtimesecret`, and pins every tool through `flake.lock`.
-- `vendor/` is committed once there are dependencies, and the Nix package uses
-  `vendorHash = null`.
+- `vendor/` is committed, and the Nix package uses `vendorHash = null`. After
+  changing dependencies, run `go mod tidy` and `go mod vendor`.
 - Comments are minimal: the book is the documentation.
+- Tests never touch a real key. They run the NixIPI spec's
+  `age-plugin-fido2-rk-mock`, a software authenticator following CTAP 2.1,
+  from the dev shell at the pinned spec (or `AGE_FIDO2_RK_MOCK_BIN`), through
+  `internal/ctap/mockkey`; they skip without it. The end-to-end tests in
+  `cmd/age-plugin-fido2-rk` build a `testseam` binary and drive it, with the
+  dev shell's age and rage, through `AGE_FIDO2_RK_MOCK`; they skip without age
+  on `PATH`. `checks.conformance` runs the spec's harness against the release
+  and test builds. Hardware runs are the user's, by hand.
 - `./ci.sh` passes before any commit is proposed.
 
 ## Commits
@@ -80,7 +88,7 @@ Co-authored-by: Claude <noreply@anthropic.com>
 ```
 
 Scopes: a package, `cmd`, `ctap`, `rk`, `attest`, `secmem` or `sandbox`, with
-a subpackage, once there is one, as a sub-scope; `flake`, `ci`, `git` and
+its subpackage as a sub-scope (`ctap(mockkey)`); `flake`, `ci`, `git` and
 `vendor`; the root documents as `docs(agents, changelog, plan, readme,
 security)`; `all` for a commit that touches the whole repository. A scope
 appears at most once in each form. `!` before the colon marks a breaking change.
@@ -90,10 +98,18 @@ AI-assisted commits end with exactly one trailer, and no session links.
 ## Licensing
 
 MIT, `Copyright (C) 2026 Jaxxen`. Every file starts with an SPDX block in its
-language's comment syntax, followed by one blank line; a shebang stays on line
-1 with the block after it. `REUSE.toml` annotates files with no comment syntax,
+language's comment syntax, followed by one blank line; a shebang, or a Go
+`//go:build` line, which gofmt keeps first, stays on line 1 with the block
+after it. `REUSE.toml` annotates files with no comment syntax,
 and `reuse lint` checks the whole tree. Confirm with the user before adding or
 changing any SPDX block or annotation.
+
+No AAGUID, and nothing that cannot be licensed, enters the repository: no data
+from FIDO's Metadata Service, and no object captured from a real key, whose
+authenticator data and certificate carry its AAGUID. Yubico's public CA
+certificates are the one outside content, licensed to Yubico alone under
+`LicenseRef-Yubico-Public-Certificates`. `.gitleaks.toml` fails `sast:secrets`
+on any UUID and on any 32-digit hex string after the word `aaguid`.
 
 ## Hosting
 

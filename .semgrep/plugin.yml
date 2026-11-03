@@ -1,0 +1,76 @@
+# SPDX-License-Identifier: MIT
+# Copyright (C) 2026 Jaxxen
+
+rules:
+  - id: no-file-writes
+    languages: [go]
+    severity: ERROR
+    message: The plugin writes no file except the -o path (RK-host-25c51d).
+    pattern-either:
+      - pattern: os.Create(...)
+      - pattern: os.WriteFile(...)
+      - pattern: os.Mkdir(...)
+      - pattern: os.MkdirAll(...)
+      - pattern: os.Rename(...)
+      - pattern: os.Remove(...)
+      - pattern: os.RemoveAll(...)
+      - pattern: os.CreateTemp(...)
+      - pattern: os.MkdirTemp(...)
+    paths:
+      exclude: ["*_test.go", "internal/ctap/mockkey/"]
+
+  - id: no-writable-opens
+    languages: [go]
+    severity: ERROR
+    message: Only the -o file, hidraw devices and /dev/tty are opened for writing (RK-host-25c51d).
+    patterns:
+      - pattern-either:
+          - pattern: unix.Open($P, $FLAGS, ...)
+          - pattern: os.OpenFile($P, $FLAGS, ...)
+      - metavariable-regex:
+          metavariable: $FLAGS
+          regex: .*O_(WRONLY|RDWR|CREAT|TRUNC|APPEND)
+      - pattern-not-inside: |
+          func openOutput(...) (...) { ... }
+      - pattern-not-inside: |
+          func openHidraw(...) (...) { ... }
+      - pattern-not-inside: |
+          func (t *terminal) open() (...) { ... }
+    paths:
+      exclude: ["*_test.go", "internal/ctap/mockkey/"]
+
+  - id: no-cgo
+    languages: [go]
+    severity: ERROR
+    message: The plugin is pure Go (RK-ctap-10901c).
+    pattern: import "C"
+
+  - id: no-math-rand
+    languages: [go]
+    severity: ERROR
+    message: Randomness comes from crypto/rand.
+    pattern-either:
+      - pattern: import "math/rand"
+      - pattern: import "math/rand/v2"
+
+  - id: only-specified-environment
+    languages: [go]
+    severity: ERROR
+    message: The plugin reads only the variables of RK-cli-8735ba, and AGE_FIDO2_RK_MOCK in test builds.
+    patterns:
+      - pattern-either:
+          - pattern: os.Getenv($NAME)
+          - pattern: os.LookupEnv($NAME)
+      - metavariable-regex:
+          metavariable: $NAME
+          regex: ^(?!"(FIDO2_TOKEN|AGE_FIDO2_RK_(UV|TIMEOUT|DEBUG|MLOCKALL|MOCK)|WSL_DISTRO_NAME)"$)
+    paths:
+      exclude: ["*_test.go", "internal/ctap/mockkey/"]
+
+  - id: unsafe-only-in-sandbox
+    languages: [go]
+    severity: ERROR
+    message: unsafe is for the Landlock system calls only.
+    pattern: import "unsafe"
+    paths:
+      exclude: ["internal/sandbox/"]

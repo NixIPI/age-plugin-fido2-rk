@@ -9,7 +9,9 @@
 stages:
   - lint
   - test
+  - sast
   - build
+  - vuln
 
 default:
   tags: [nix]
@@ -65,6 +67,35 @@ test:unit:
         coverage_format: cobertura
         path: coverage.xml
 
+test:conformance:
+  stage: test
+  script:
+    - nix build .#checks.x86_64-linux.conformance
+
+test:fuzz-smoke:
+  stage: test
+  script:
+    - >-
+      nix develop --command sh -euc 'for pkg in ./internal/rk ./internal/ctap; do
+      for t in $(go test -list "^Fuzz" "$pkg" | grep "^Fuzz"); do
+      go test -run "^$" -fuzz "^$t\$" -fuzztime 30s "$pkg"; done; done'
+
+sast:gosec:
+  stage: sast
+  script:
+    - nix develop --command gosec -quiet -exclude-dir=vendor ./...
+
+sast:semgrep:
+  stage: sast
+  script:
+    - nix develop --command semgrep scan --config .semgrep/ --error --metrics=off --exclude vendor .
+
+sast:secrets:
+  stage: sast
+  script:
+    - nix develop --command gitleaks git --redact --no-banner --exit-code 1 --config .gitleaks.toml .
+    - nix develop --command gitleaks dir --redact --no-banner --exit-code 1 --config .gitleaks.toml .
+
 build:x86_64:
   stage: build
   script:
@@ -75,3 +106,22 @@ build:repro:
   script:
     - nix build --no-link .#age-plugin-fido2-rk
     - nix build --no-link --rebuild .#age-plugin-fido2-rk
+
+vuln:go:
+  stage: vuln
+  script:
+    - nix develop --command govulncheck ./...
+
+vuln:nix:
+  stage: vuln
+  script:
+    - nix develop --command sh -c 'vulnix --whitelist vulnix-whitelist.toml "$(nix eval --raw .#age-plugin-fido2-rk.drvPath)"'
+
+vuln:sbom:
+  stage: vuln
+  script:
+    - mkdir -p sbom
+    - nix develop --command cyclonedx-gomod app -main cmd/age-plugin-fido2-rk -licenses -json -output sbom/age-plugin-fido2-rk.go.cdx.json .
+    - nix develop --command sbomnix --buildtime --csv sbom/age-plugin-fido2-rk.nix.csv --cdx sbom/age-plugin-fido2-rk.nix.cdx.json --spdx sbom/age-plugin-fido2-rk.nix.spdx.json .#age-plugin-fido2-rk
+  artifacts:
+    paths: [sbom/]

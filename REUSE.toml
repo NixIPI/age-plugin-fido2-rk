@@ -7,3 +7,43 @@ version = 1
 path = "flake.lock"
 SPDX-FileCopyrightText = "Copyright (C) 2026 Jaxxen"
 SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = "go.sum"
+SPDX-FileCopyrightText = "Copyright (C) 2026 Jaxxen"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = "internal/attest/anchors/*.pem"
+SPDX-FileCopyrightText = "Yubico AB"
+SPDX-License-Identifier = "LicenseRef-Yubico-Public-Certificates"
+
+[[annotations]]
+path = "vendor/modules.txt"
+precedence = "override"
+SPDX-FileCopyrightText = "Copyright (C) 2026 Jaxxen"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = "vendor/filippo.io/age/**"
+precedence = "override"
+SPDX-FileCopyrightText = ["Copyright 2019 The age Authors", "Copyright 2019 Google LLC", "Copyright 2022 Filippo Valsorda"]
+SPDX-License-Identifier = "BSD-3-Clause"
+
+[[annotations]]
+path = ["vendor/filippo.io/hpke/**", "vendor/golang.org/x/crypto/**", "vendor/golang.org/x/sys/**", "vendor/golang.org/x/term/**"]
+precedence = "override"
+SPDX-FileCopyrightText = "Copyright 2009 The Go Authors"
+SPDX-License-Identifier = "BSD-3-Clause"
+
+[[annotations]]
+path = "vendor/github.com/fxamacker/cbor/v2/**"
+precedence = "override"
+SPDX-FileCopyrightText = "Copyright (c) 2019-present Faye Amacker"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = "vendor/github.com/x448/float16/**"
+precedence = "override"
+SPDX-FileCopyrightText = "Copyright (c) 2019 Montgomery Edwards⁴⁴⁸ and Faye Amacker"
+SPDX-License-Identifier = "MIT"

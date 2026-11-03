@@ -1,0 +1,24 @@
+# SPDX-License-Identifier: MIT
+# Copyright (C) 2026 Jaxxen
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "vendor/ is excluded from secret scanning; its modules' examples are public"
+paths = ['''^vendor/''']
+
+[[rules]]
+id = "uuid"
+description = "a UUID, such as an AAGUID: none may enter the repository"
+regex = '''(?i)\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b'''
+
+[[rules]]
+id = "aaguid-hex"
+description = "an AAGUID written as hex: none may enter the repository"
+regex = '''(?i)aaguid[^0-9a-z]{0,8}[0-9a-f]{32}\b'''
+
+[[allowlists]]
+description = "sbom/ is generated and ignored by git; its documents carry random serial numbers"
+targetRules = ["uuid"]
+paths = ['''^sbom/''']
