@@ -17,8 +17,8 @@ import (
 	"fmt"
 	"time"
 
-	"gitlab.com/nixipi/age-plugin-fido2-rk/internal/ctap"
-	"gitlab.com/nixipi/age-plugin-fido2-rk/internal/rk"
+	"github.com/nixipi/age-plugin-fido2-rk/internal/ctap"
+	"github.com/nixipi/age-plugin-fido2-rk/internal/rk"
 )
 
 var oidAAGUID = asn1.ObjectIdentifier{1, 3, 6, 1, 4, 1, 45724, 1, 1, 4}

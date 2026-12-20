@@ -14,7 +14,7 @@ import (
 	"time"
 
 	"github.com/fxamacker/cbor/v2"
-	"gitlab.com/nixipi/age-plugin-fido2-rk/internal/secmem"
+	"github.com/nixipi/age-plugin-fido2-rk/internal/secmem"
 )
 
 const (

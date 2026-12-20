@@ -20,7 +20,7 @@ import (
 
 	"golang.org/x/sys/unix"
 
-	"gitlab.com/nixipi/age-plugin-fido2-rk/internal/ctap"
+	"github.com/nixipi/age-plugin-fido2-rk/internal/ctap"
 )
 
 type Credential struct {

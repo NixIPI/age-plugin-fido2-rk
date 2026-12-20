@@ -26,7 +26,7 @@ explicit OK. Until then, the working tree is not yours to edit.
 
 **This project is specification-first. The book is the source, and this
 repository is compiled from it.** The book is in the NixIPI spec,
-`gitlab.com/nixipi/nixipi-spec`, at `books/age-plugin-fido2-rk/`, with its
+`github.com/nixipi/nixipi-spec`, at `books/age-plugin-fido2-rk/`, with its
 conformance suite in `conformance/age-plugin-fido2-rk/`. Writing the book,
 quoting a decision and allocating an identifier follow that repository's
 `AGENTS.md`, and happen there, never here.
@@ -50,7 +50,7 @@ stale.
 
 ## Code
 
-- Go 1.26, module `gitlab.com/nixipi/age-plugin-fido2-rk`, laid out as the
+- Go 1.26, module `github.com/nixipi/age-plugin-fido2-rk`, laid out as the
   book's Repository layout chapter says. The dev shell sets `GOTOOLCHAIN=local`
   and `GOEXPERIMENT=runtimesecret`, and pins every tool through `flake.lock`.
 - `vendor/` is committed, and the Nix package uses `vendorHash = null`. After
@@ -68,7 +68,7 @@ stale.
 
 ## Commits
 
-**Never commit, push, tag, or open a merge request without an explicit OK from
+**Never commit, push, tag, or open a pull request without an explicit OK from
 the user. Never infer permission from context, from a plan, or from a prior
 OK.**
 
@@ -113,6 +113,5 @@ on any UUID and on any 32-digit hex string after the word `aaguid`.
 
 ## Hosting
 
-`gitlab.com/nixipi/age-plugin-fido2-rk` is canonical. Its read-only GitHub
-mirror, `github.com/nixipi/age-plugin-fido2-rk`, does not exist yet. Every
-hosting step is outward-facing and is confirmed with the user first.
+`github.com/nixipi/age-plugin-fido2-rk` is canonical. Every hosting step is
+outward-facing and is confirmed with the user first.

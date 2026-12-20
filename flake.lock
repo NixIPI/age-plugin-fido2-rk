@@ -12,13 +12,13 @@
         "narHash": "sha256-SqgFs1akPiJE/Fcr5a95FxwzYAyZBK0D2QT6JjaArA8=",
         "owner": "nixipi",
         "repo": "acta",
-        "rev": "21174a2bfa21698e93cfc1e2206464a15bf8126e",
-        "type": "gitlab"
+        "rev": "09d7b0db9a7ac67f885bf30860864486ad1299f6",
+        "type": "github"
       },
       "original": {
         "owner": "nixipi",
         "repo": "acta",
-        "type": "gitlab"
+        "type": "github"
       }
     },
     "nixipi-spec": {
@@ -29,17 +29,17 @@
         ]
       },
       "locked": {
-        "lastModified": 1793688189,
-        "narHash": "sha256-ude51drpm1Px+2ALwWJyHK6VQ1MH6UPPovuRNNSKLTk=",
+        "lastModified": 1797757128,
+        "narHash": "sha256-DPXne7F3rmwe0AqAPaF4yEtz5A+KBe3C5v9NM8y4Ak8=",
         "owner": "nixipi",
         "repo": "nixipi-spec",
-        "rev": "5ffabf4ccc49a676183a68e8d846b2f8bfbe59b1",
-        "type": "gitlab"
+        "rev": "eb47be33817e4c9b8bb6e7dadeed455d8f67c121",
+        "type": "github"
       },
       "original": {
         "owner": "nixipi",
         "repo": "nixipi-spec",
-        "type": "gitlab"
+        "type": "github"
       }
     },
     "nixpkgs": {

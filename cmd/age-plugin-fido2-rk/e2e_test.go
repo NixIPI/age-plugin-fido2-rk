@@ -27,8 +27,8 @@ import (
 
 	"golang.org/x/sys/unix"
 
-	"gitlab.com/nixipi/age-plugin-fido2-rk/internal/ctap"
-	"gitlab.com/nixipi/age-plugin-fido2-rk/internal/ctap/mockkey"
+	"github.com/nixipi/age-plugin-fido2-rk/internal/ctap"
+	"github.com/nixipi/age-plugin-fido2-rk/internal/ctap/mockkey"
 )
 
 var (

@@ -21,9 +21,9 @@ import (
 	"testing"
 	"time"
 
-	"gitlab.com/nixipi/age-plugin-fido2-rk/internal/ctap"
-	"gitlab.com/nixipi/age-plugin-fido2-rk/internal/ctap/mockkey"
-	"gitlab.com/nixipi/age-plugin-fido2-rk/internal/rk"
+	"github.com/nixipi/age-plugin-fido2-rk/internal/ctap"
+	"github.com/nixipi/age-plugin-fido2-rk/internal/ctap/mockkey"
+	"github.com/nixipi/age-plugin-fido2-rk/internal/rk"
 )
 
 func TestAnchors(t *testing.T) {

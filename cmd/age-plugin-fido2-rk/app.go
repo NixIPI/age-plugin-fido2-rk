@@ -18,10 +18,10 @@ import (
 
 	"golang.org/x/sys/unix"
 
-	"gitlab.com/nixipi/age-plugin-fido2-rk/internal/ctap"
-	"gitlab.com/nixipi/age-plugin-fido2-rk/internal/rk"
-	"gitlab.com/nixipi/age-plugin-fido2-rk/internal/sandbox"
-	"gitlab.com/nixipi/age-plugin-fido2-rk/internal/secmem"
+	"github.com/nixipi/age-plugin-fido2-rk/internal/ctap"
+	"github.com/nixipi/age-plugin-fido2-rk/internal/rk"
+	"github.com/nixipi/age-plugin-fido2-rk/internal/sandbox"
+	"github.com/nixipi/age-plugin-fido2-rk/internal/secmem"
 )
 
 type app struct {

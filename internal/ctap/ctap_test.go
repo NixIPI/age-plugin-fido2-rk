@@ -14,9 +14,9 @@ import (
 	"testing"
 	"time"
 
-	"gitlab.com/nixipi/age-plugin-fido2-rk/internal/ctap"
-	"gitlab.com/nixipi/age-plugin-fido2-rk/internal/ctap/mockkey"
-	"gitlab.com/nixipi/age-plugin-fido2-rk/internal/secmem"
+	"github.com/nixipi/age-plugin-fido2-rk/internal/ctap"
+	"github.com/nixipi/age-plugin-fido2-rk/internal/ctap/mockkey"
+	"github.com/nixipi/age-plugin-fido2-rk/internal/secmem"
 )
 
 const rpID = "age-plugin-fido2-rk"

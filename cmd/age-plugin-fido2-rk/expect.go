@@ -14,7 +14,7 @@ import (
 	"regexp"
 	"strings"
 
-	"gitlab.com/nixipi/age-plugin-fido2-rk/internal/rk"
+	"github.com/nixipi/age-plugin-fido2-rk/internal/rk"
 )
 
 var recipientRE = regexp.MustCompile(`age1fido2-rk1[qpzry9x8gf2tvdw0s3jn54khce6mua7l]+`)

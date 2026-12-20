@@ -26,8 +26,8 @@ age -d -j fido2-rk secrets.age
 ## Status
 
 **Pre-release.** This is the Go implementation of age-plugin-fido2-rk's book,
-in the [NixIPI spec](https://gitlab.com/nixipi/nixipi-spec) at
-[`books/age-plugin-fido2-rk/`](https://gitlab.com/nixipi/nixipi-spec/-/tree/main/books/age-plugin-fido2-rk).
+in the [NixIPI spec](https://github.com/nixipi/nixipi-spec) at
+[`books/age-plugin-fido2-rk/`](https://github.com/nixipi/nixipi-spec/tree/main/books/age-plugin-fido2-rk).
 It pins the spec as a flake input and must pass its conformance suite before it
 is released. Until the first specification release, the format may change, and
 nothing encrypted with this build is promised to decrypt with a later one.
@@ -43,7 +43,7 @@ same way.
 With Nix, add the flake to your inputs and install it next to age and sops:
 
 ```nix
-inputs.age-plugin-fido2-rk.url = "gitlab:nixipi/age-plugin-fido2-rk";
+inputs.age-plugin-fido2-rk.url = "github:nixipi/age-plugin-fido2-rk";
 inputs.age-plugin-fido2-rk.inputs.nixpkgs.follows = "nixpkgs";
 ```
 
@@ -58,13 +58,13 @@ environment.systemPackages = [
 `overlays.default` adds `pkgs.age-plugin-fido2-rk`. For one-off use:
 
 ```
-nix shell gitlab:nixipi/age-plugin-fido2-rk nixpkgs#age -c age -d -j fido2-rk FILE
+nix shell github:nixipi/age-plugin-fido2-rk nixpkgs#age -c age -d -j fido2-rk FILE
 ```
 
 Without Nix, Go 1.26 or later is enough:
 
 ```
-GOEXPERIMENT=runtimesecret go install gitlab.com/nixipi/age-plugin-fido2-rk/cmd/age-plugin-fido2-rk@VERSION
+GOEXPERIMENT=runtimesecret go install github.com/nixipi/age-plugin-fido2-rk/cmd/age-plugin-fido2-rk@VERSION
 ```
 
 A build without `GOEXPERIMENT=runtimesecret` works, but gives up `runtime/secret`'s
@@ -78,7 +78,7 @@ ssh-keygen -Y verify -f allowed_signers -I SIGNER -n file -s SHA256SUMS.sig < SH
 sha256sum -c SHA256SUMS
 ```
 
-Builds are reproducible: `nix build gitlab:nixipi/age-plugin-fido2-rk/TAG` and
+Builds are reproducible: `nix build github:nixipi/age-plugin-fido2-rk/TAG` and
 `sha256sum result/bin/age-plugin-fido2-rk` reproduce a release binary's hash.
 
 On systemd distributions, including NixOS, the logged-in user can already reach
@@ -146,7 +146,7 @@ files they open never reach the plugin's prompts.
   with the plugin's recipient as the administrator's copy.
 - **Attestation protects against a rogue device, not an edited `.sops.yaml`.**
   Whoever can edit that file can replace a recipient outright. Protect `main`,
-  review merge requests and sign commits.
+  review pull requests and sign commits.
 
 ## Environment
 
@@ -169,7 +169,7 @@ same secrets and the plaintext, and the plugin cannot protect them. On NixOS:
     device = "/dev/disk/by-partuuid/…";
     randomEncryption.enable = true;
   }];
-  systemd.coredump.extraConfig = "Storage=none";
+  systemd.coredump.settings.Coredump.Storage = "none";
   boot.tmp.useTmpfs = true;
 }
 ```
@@ -196,13 +196,15 @@ nix develop         # Go and every tool the book names
 ## Security
 
 See [`SECURITY.md`](SECURITY.md). Please do not report vulnerabilities in public
-issues or on the GitHub mirror when it exists.
+issues.
 
 ## Contributing
 
 The canonical repository is
-[gitlab.com/nixipi/age-plugin-fido2-rk](https://gitlab.com/nixipi/age-plugin-fido2-rk).
+[github.com/nixipi/age-plugin-fido2-rk](https://github.com/nixipi/age-plugin-fido2-rk).
 Behavior changes start in the book, in the NixIPI spec.
+
+This repository moved from GitLab to GitHub. CI is pending migration; when it migrates, this line and `.gitlab-ci.yml` will be removed.
 
 ## License
 

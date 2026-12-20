@@ -48,6 +48,6 @@ Each arrives with the first thing it has to check:
 Each step is outward-facing and is confirmed with the user first.
 
 1. [x] The user makes the initial commit.
-2. [x] `nixipi/age-plugin-fido2-rk` on GitLab; no pipeline until the NixIPI
-       group runner exists.
-3. [ ] The GitHub mirror, which does not exist yet.
+2. [x] `nixipi/age-plugin-fido2-rk` on GitHub.
+3. [ ] CI, which is pending migration. Until then no pipeline runs, and
+       `./ci.sh` runs its jobs.

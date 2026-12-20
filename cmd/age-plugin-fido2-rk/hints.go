@@ -9,8 +9,8 @@ import (
 	"fmt"
 	"strings"
 
-	"gitlab.com/nixipi/age-plugin-fido2-rk/internal/attest"
-	"gitlab.com/nixipi/age-plugin-fido2-rk/internal/ctap"
+	"github.com/nixipi/age-plugin-fido2-rk/internal/attest"
+	"github.com/nixipi/age-plugin-fido2-rk/internal/ctap"
 )
 
 type userError struct {

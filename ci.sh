@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: MIT
 # Copyright (C) 2026 Jaxxen
 
-# Runs the jobs .gitlab-ci.yml defines, taken from that file, so the command
+# Runs the jobs the pipeline file defines, taken from that file, so the command
 # list lives in one place. A job runs here when its stage is lint, test, sast,
 # build, vuln or dast, it carries no rules, and every tag it needs is available
 # locally.

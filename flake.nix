@@ -8,7 +8,7 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
     nixipi-spec = {
-      url = "gitlab:nixipi/nixipi-spec";
+      url = "github:nixipi/nixipi-spec";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
